@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thank You | Lodha Kasturi Chowk, Hinjewadi Phase 1, Pune</title>
-  <meta name="description" content="Thank you for registering your interest in Lodha Kasturi Chowk." />
+  <title>Privacy Policy | Lodha Kasturi Chowk, Hinjewadi Phase 1, Pune</title>
+  <meta name="description" content="Privacy Policy and Terms of Use for Lodha Kasturi Chowk, Hinjewadi Phase 1, Pune." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F1C19'/%3E%3Cg fill='%23C99D66'%3E%3Crect x='12' y='13' width='40' height='4.2' rx='1.5'/%3E%3Crect x='17' y='22' width='30' height='4.2' rx='1.5'/%3E%3Crect x='12' y='31' width='40' height='4.2' rx='1.5'/%3E%3Crect x='20' y='40' width='24' height='4.2' rx='1.5'/%3E%3Crect x='14' y='49' width='36' height='3.5' rx='1.5'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,6 +19,7 @@
             espresso: '#1F1C19',
             umber: '#5A534C',
             limestone: '#FAF7F2',
+            greige: '#F2EDE4',
             hairline: '#E6DFD5',
             bronze: '#B5844C',
             gold: '#C99D66',
@@ -32,25 +33,14 @@
       }
     };
   </script>
-  <style>
-    .btn-bronze {
-      background: linear-gradient(135deg, #B5844C 0%, #C99D66 55%, #A6763E 100%);
-      color: #FFFFFF;
-      transition: all 0.3s ease;
-    }
-    .btn-bronze:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 28px -8px rgba(181, 132, 76, 0.45);
-    }
-  </style>
 </head>
-<body class="min-h-screen bg-limestone text-espresso font-sans flex flex-col">
+<body class="bg-limestone text-espresso antialiased font-sans">
 
   <!-- Header -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-center">
-      <a href="index.html" class="flex items-center gap-3">
-        <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group" aria-label="Back to Home">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="4" y="6" width="40" height="3.2" rx="1.2" fill="#B5844C"/>
           <rect x="9" y="13.5" width="30" height="3.2" rx="1.2" fill="#C99D66"/>
           <rect x="4" y="21" width="40" height="3.2" rx="1.2" fill="#B5844C"/>
@@ -63,45 +53,147 @@
           <span class="text-[8px] tracking-[0.24em] text-bronze font-semibold uppercase mt-0.5">Building A Better Life</span>
         </div>
       </a>
+      <a href="index.html" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-espresso hover:text-bronze transition-colors border border-hairline bg-limestone px-4 py-2 rounded-full">
+        <i class="fa-solid fa-arrow-left text-[10px]"></i> Back to Home
+      </a>
     </div>
   </header>
 
-  <!-- Main Thank You Card -->
-  <main class="flex-1 flex items-center justify-center px-4 py-14">
-    <div class="max-w-lg w-full bg-white border border-hairline rounded-3xl p-8 sm:p-12 text-center shadow-xl">
-      <div class="w-20 h-20 rounded-full bg-limestone border-2 border-bronze flex items-center justify-center mx-auto mb-6">
-        <i class="fa-solid fa-check text-3xl text-bronze"></i>
+  <!-- Content -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="bg-white rounded-3xl border border-hairline p-7 sm:p-12 shadow-sm space-y-8">
+      <div class="border-b border-hairline pb-6">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-bronze font-semibold">Legal &amp; Compliance</p>
+        <h1 class="font-serif text-4xl sm:text-5xl text-espresso font-medium mt-2">Privacy Policy &amp; Terms of Use</h1>
+        <p class="text-xs sm:text-sm font-medium text-espresso mt-2">Bigblock Infraworld Private Limited | RERA Reg. No.: A52100042417</p>
       </div>
-      <p class="text-[11px] uppercase tracking-[0.24em] text-bronze font-semibold">Enquiry Confirmed</p>
-      <h1 class="font-serif text-4xl sm:text-5xl text-espresso font-medium mt-2">Thank You!</h1>
-      <p class="text-sm text-umber mt-4 leading-relaxed">
-        We have received your request for <strong>Lodha Kasturi Chowk, Hinjewadi Phase 1, Pune</strong>. Our senior property advisor will contact you shortly with the official brochure, floor plans, and cost sheet.
-      </p>
-      <p id="sourceBadge" class="hidden inline-block mt-4 px-4 py-1.5 rounded-full bg-limestone border border-hairline text-[11px] font-semibold text-espresso"></p>
 
-      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="https://wa.me/917028040191?text=Hi%2C%20I%20just%20submitted%20my%20enquiry%20for%20Lodha%20Kasturi%20Chowk." target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full bg-[#25D366] text-white text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-2 hover:opacity-95 transition-opacity">
-          <i class="fa-brands fa-whatsapp text-base"></i> Chat on WhatsApp
-        </a>
-        <a href="index.html" class="btn-bronze px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-2">
-          <i class="fa-solid fa-arrow-left text-[10px]"></i> Back to Website
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <p>
+          <strong>Bigblock Infraworld Private Limited</strong>, a Real Estate Regulatory Authority ('RERA') Registered Agent bearing RERA No: <strong>A52100042417</strong>, prioritizes your privacy. Our concise Privacy Policy outlines the personal information we collect through our website, including sub-domains and microsites, the purposes of collection, parties we may share it with, and security measures in place. It also informs you about your rights, choices, and how to contact us regarding privacy concerns. We highly recommend reading this Privacy Policy before using services and/or providing personal information.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Interpretations and Definitions</h2>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>"Data"</strong> shall mean personal information, including sensitive personal information and special category personal data (as defined under Data Protection Laws) about you, which we collect, receive, or otherwise process in connection with your use of our website and/or the Platform.</li>
+          <li><strong>"Data Protection Laws"</strong> shall mean any applicable law for the time being in force relating to the processing of Data.</li>
+          <li><strong>"Service Providers"</strong> includes entities which provide services to us and to whom we may disclose your Data for a specific purpose pursuant to a written contract.</li>
+          <li><strong>"Bigblock Infraworld Private Limited"</strong> shall mean Bigblock Infraworld Private Limited, and its subsidiaries, affiliates, and associate companies.</li>
+          <li><strong>"User" or "You"</strong> shall mean the natural person who accesses our website/pages or Platform.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Website Content Overview</h2>
+        <p>
+          The contents of this landing page, containing details of properties, property photos, costs, and availability, are provided for informational and illustrative purposes only. This information is subject to change at any time. Users are hereby advised that the actual properties may differ from what is shown in photos and cost on the website and pages, and as such, no claims shall be entertained based on such representations.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Uses of Developer Information</h2>
+        <p>
+          All images, cost descriptions, logos, and other project materials featured on this landing page are presented in accordance with the respective project developer or its licensors. We are in legal agreements and established legal relationships with the said respective developer, thereby possessing the authority to advertise, market for sale, and generate leads for the respective project.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Types of Data Collected &amp; Use of Personal Data</h2>
+        <p>
+          While visiting this website, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Email address</li>
+          <li>First name and last name</li>
+          <li>Phone number</li>
+          <li>Address, State, Province, ZIP/Postal code, City</li>
+        </ul>
+
+        <p class="pt-2 font-medium text-espresso">Bigblock Infraworld Private Limited may use Personal Data for the following purposes:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>To provide and maintain our Service:</strong> Including monitoring the usage of our Service.</li>
+          <li><strong>To contact You:</strong> By email, telephone calls, SMS, WhatsApp, or other equivalent forms of electronic communication.</li>
+          <li><strong>To provide Property Information:</strong> To share information related to property sales, purchases, special offers, and general information about properties and real estate services which we offer that are similar to those that you have already purchased or enquired about.</li>
+          <li><strong>To manage Your requests:</strong> To attend and manage Your requests to Us.</li>
+        </ul>
+
+        <p class="pt-2 font-medium text-espresso">We may share Your personal information in the following situations:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>With Affiliates:</strong> We may share Your Information with Our affiliates, in which case we will require those affiliates to honor this Privacy Policy. Affiliates include Our associates and any other subsidiaries that We control or that are under common control with Us.</li>
+          <li><strong>With Authorized Developers:</strong> We may disclose Your personal information with Real Estate Regulatory Authority (RERA) registered Developers for further processing as necessary.</li>
+          <li><strong>With Your consent:</strong> We may disclose Your personal information for any other purpose with Your consent.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Retention of Your Personal Data</h2>
+        <p>
+          We shall retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. We will retain and use Your Personal Data to the extent necessary to comply with our legal obligations (for example, if we are required to retain your data to comply with applicable laws).
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Disclosure of Your Personal Data</h2>
+        <h3 class="font-serif text-xl text-espresso font-medium pt-1">User's Consent</h3>
+        <p>
+          By using the Website/Landing Page and/or by providing information to Us through this Website/Landing Page, the User consents to the collection and use of the information disclosed by the User on the Website in accordance with this Privacy Policy.
+        </p>
+
+        <h3 class="font-serif text-xl text-espresso font-medium pt-2">Law Enforcement</h3>
+        <p>
+          Under certain circumstances, We may be required to disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).
+        </p>
+
+        <h3 class="font-serif text-xl text-espresso font-medium pt-2">Other Legal Requirements</h3>
+        <p>Bigblock Infraworld Private Limited may disclose Your Personal Data in the good faith belief that such action is necessary to:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Comply with a legal obligation.</li>
+          <li>Prevent or investigate possible wrongdoing in connection with the Service.</li>
+          <li>Protect the personal safety of Users of the Service or the public.</li>
+          <li>Protect against legal liability.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Security of Your Personal Data</h2>
+        <p>
+          The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While We strive to use commercially acceptable means to protect Your Personal Data, we cannot guarantee its absolute security.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Children's Privacy</h2>
+        <p>
+          Our Service does not address anyone under the age of 18. We do not knowingly collect personally identifiable information from anyone under the age of 18. If You are a parent or guardian and You are aware that Your child has provided Us with Personal Data, please contact Us. If We become aware that We have collected Personal Data from anyone under the age of 18 without verification of parental consent, we take steps to remove that information from Our servers.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Changes to This Privacy Policy</h2>
+        <p>
+          We may update Our Privacy Policy from time to time. We will notify You of any changes by posting the new Privacy Policy on this page. You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
+        </p>
+      </section>
+
+      <section class="space-y-3 text-sm text-umber leading-relaxed">
+        <h2 class="font-serif text-2xl text-espresso font-medium">Contact Us</h2>
+        <p>
+          To request to review, update, or delete your personal information or to otherwise reach us, please submit a request by e-mailing us at <a href="mailto:Admin@bigblockinfraworld.in" class="text-bronze font-semibold underline hover:text-espresso transition-colors">Admin@bigblockinfraworld.in</a>.
+        </p>
+      </section>
+
+      <div class="pt-6 border-t border-hairline flex flex-wrap gap-3">
+        <a href="index.html" class="px-6 py-3 rounded-full bg-espresso text-white text-xs uppercase tracking-[0.16em] font-semibold hover:bg-bronze transition-colors">
+          Return to Lodha Kasturi Chowk
         </a>
       </div>
     </div>
   </main>
 
-  <footer class="py-6 text-center text-[11px] text-umber">
-    &copy; 2026 Lodha Kasturi Chowk Showcase. <a href="privacy-policy.html" class="underline hover:text-bronze">Privacy Policy</a>
+  <footer class="py-8 text-center text-[11px] text-umber">
+    &copy; 2026 Bigblock Infraworld Private Limited | RERA Reg. No.: A52100042417. All Rights Reserved.
   </footer>
-
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const source = params.get('source');
-    if (source) {
-      const badge = document.getElementById('sourceBadge');
-      badge.innerText = `Request: ${source}`;
-      badge.classList.remove('hidden');
-    }
-  </script>
 </body>
 </html>
