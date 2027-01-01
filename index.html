@@ -922,7 +922,11 @@
       if (lbl) lbl.innerText = heroSlideLabels[idx];
     }
     setInterval(() => setHeroSlide((currentHeroIdx + 1) % 3), 6000);
-    // Form Submission Handler (Web3Forms Integration)
+
+        // Leadrat CRM Relay URL (Google Apps Script)
+    const LEADRAT_RELAY_URL = 'https://script.google.com/macros/s/AKfycbxfMf9sRSv4T_dHyr-u8PtYvqcF4UEXb3dwGmUQ2f7b0TYi1aiyo2eHvW0mird7fNv3/exec';
+
+    // Form Submission Handler (Web3Forms + Leadrat CRM via Google Apps Script)
     async function handleFormSubmit(e, source) {
       e.preventDefault();
       const form = e.target;
@@ -934,31 +938,64 @@
       msg.classList.add('hidden');
 
       const formData = new FormData(form);
-      formData.append('access_key', '0f4204f3-875e-4fbf-ad92-2824cd9000cd');
-      formData.append('subject', `New Enquiry - Lodha Kasturi Chowk (${source})`);
-      formData.append('from_name', 'Lodha Kasturi Chowk Website');
-      formData.append('source', source);
+      const name = (formData.get('name') || '').trim();
+      const email = (formData.get('email') || '').trim();
+      const config = formData.get('config') || '2 BHK Luxury';
+      const rawPhone = String(formData.get('phone') || '').replace(/\D/g, '').slice(-10);
+      const urlParams = new URLSearchParams(window.location.search);
+
+      // 1. Send to Web3Forms (email + dashboard backup)
+      const web3Promise = fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: '0f4204f3-875e-4fbf-ad92-2824cd9000cd',
+          subject: `New Enquiry - Lodha Kasturi Chowk (${source}) — ${name} (+91 ${rawPhone})`,
+          from_name: 'Lodha Kasturi Chowk Website',
+          name: name,
+          phone: `+91${rawPhone}`,
+          email: email,
+          config: config,
+          source: source
+        })
+      }).then((res) => res.json()).catch((err) => {
+        console.error('Web3Forms Error:', err);
+        return { success: false };
+      });
+
+      // 2. Send to Leadrat CRM (text/plain avoids CORS preflight on GitHub Pages)
+      const leadratPromise = fetch(LEADRAT_RELAY_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({
+          name: name,
+          phone: rawPhone,
+          email: email,
+          config: config,
+          source: source,
+          sourceUrl: window.location.href,
+          utmSource: urlParams.get('utm_source') || '',
+          utmMedium: urlParams.get('utm_medium') || '',
+          utmCampaign: urlParams.get('utm_campaign') || ''
+        })
+      }).catch((err) => {
+        console.error('Leadrat CRM Error:', err);
+      });
 
       try {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: formData
-        });
-        const data = await response.json();
-
-        if (data.success) {
-          msg.classList.remove('hidden');
-          msg.innerHTML = `<i class="fa-solid fa-circle-check text-bronze mr-1"></i> Confirmed! Redirecting to confirmation page...`;
-          showToast('Enquiry sent successfully! Redirecting...');
-          form.reset();
-          setTimeout(() => {
-            window.location.href = `thank-you.html?source=${encodeURIComponent(source)}`;
-          }, 800);
-        } else {
-          msg.classList.remove('hidden');
-          msg.innerHTML = `<i class="fa-solid fa-circle-exclamation text-red-600 mr-1"></i> ${data.message || 'Unable to submit right now. Please try again.'}`;
-          showToast('Submission failed. Please try again.');
-        }
+        await Promise.allSettled([web3Promise, leadratPromise]);
+        msg.classList.remove('hidden');
+        msg.innerHTML = `<i class="fa-solid fa-circle-check text-bronze mr-1"></i> Confirmed! Redirecting to confirmation page...`;
+        showToast('Enquiry sent successfully! Redirecting...');
+        form.reset();
+        setTimeout(() => {
+          window.location.href = `thank-you.html?source=${encodeURIComponent(source)}`;
+        }, 600);
       } catch (err) {
         msg.classList.remove('hidden');
         msg.innerHTML = `<i class="fa-solid fa-circle-exclamation text-red-600 mr-1"></i> Network error. Please check your connection and try again.`;
@@ -968,6 +1005,7 @@
         btn.innerText = prev;
       }
     }
+
 
     function openLightbox(idx) {
       currentGalleryIdx = idx;
